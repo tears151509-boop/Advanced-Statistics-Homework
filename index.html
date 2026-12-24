@@ -199,6 +199,16 @@
     .apa-table tbody tr:hover { background: var(--yellow); }
     .field-type { display: inline-block; border-radius: 5px; padding: 1px 5px; background: rgba(62,122,131,.12); font-size: 11px; font-weight: 600; white-space: nowrap; }
     .table-note { margin-top: 12px; font-size: 12px; color: var(--muted); }
+    .narrative, #dictionary-table { scroll-margin-top: 105px; }
+    .narrative .card-head { margin-bottom: 11px; }
+    .apa-prose { font-size: 15px; line-height: 2; overflow-wrap: anywhere; }
+    .apa-prose p { text-indent: 2em; }
+    .apa-prose p + p { margin-top: 10px; }
+    .apa-prose i { font-family: Georgia, "Times New Roman", serif; }
+    .apa-prose .apa-example { border-left: 3px solid var(--wood); padding: 8px 14px; text-indent: 0; background: var(--white-panel); }
+    .apa-references { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 15px; font-size: 13px; }
+    .apa-references a { color: var(--ink); text-underline-offset: 4px; text-decoration-color: var(--wood); }
+    .result-check { margin-top: 14px; padding: 10px 14px; font-size: 13px; background: var(--white-panel); border-left: 3px solid var(--wood); }
     .code-card {
       padding: 21px 23px; margin: 0 0 27px; border: 6px solid var(--wood);
       border-radius: 16px; box-shadow: 0 8px 22px rgba(27,43,61,.18),inset 0 0 0 2px rgba(255,255,255,.07);
@@ -292,6 +302,7 @@
         background: linear-gradient(90deg, transparent 23px,var(--note-margin) 23px,var(--note-margin) 25px,transparent 25px),
                     repeating-linear-gradient(180deg,transparent 0 31px,var(--note-line) 31px 32px),var(--paper); }
       .notebook.chapter-head { padding-top: 25px; }
+      .apa-prose { font-size: 14px; line-height: 1.85; }
       .code-card { padding: 15px; margin-bottom: 23px; border-width: 5px; }
       .section-index ul { columns: 1; }
       .card-actions { gap: 6px; }
@@ -333,6 +344,9 @@
       .workspace { display: block; padding-top: 14pt; }
       .notebook, .code-card { color: #181818; background: #fff; border: 1px solid #ddd; border-radius: 0; padding: 12pt; box-shadow: none; margin-bottom: 14pt; }
       .chapter-head { break-after: avoid; }
+      .narrative { break-inside: avoid; }
+      .apa-prose { font-size: 10.5pt; line-height: 1.65; }
+      .apa-references, .result-check { font-size: 9pt; }
       .chapter-chip { color: #181818; background: #fff; border: 1px solid #999; }
       .code-card h3, .code-card .label-pill { color: #181818; }
       .code-shell, .code-titlebar { background: white; border: 1px solid #ddd; color: #181818; }
@@ -408,9 +422,35 @@
     <div class="eyebrow"><span class="chapter-chip">CHAPTER I</span><span>23 個資料欄位</span></div>
     <h2 tabindex="-1">資料集欄位說明</h2>
     <p>Digital Literacy Education Dataset · 資料字典與變項定義</p>
-    
+    <div class="chapter-tools no-print">
+    <a class="button" href="#apa-guide">APA 格式說明</a>
+    <a class="button neutral" href="#dictionary-table">資料欄位表</a>
+    <a class="button neutral" href="#week-1-setup">R 前處理</a>
+  </div>
   </header>
-    <article class="notebook pink">
+    <article class="notebook narrative" id="dataset-summary">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">資料集摘要</span><h3>數位素養教育資料集概述</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>本報告分析 digital_literacy_dataset.csv 的 1,000 筆學員資料，共 23 個欄位。每位學員都有唯一編號，所有欄位皆有資料。年齡介於 18 至 64 歲，平均為 40.86 歲（<i>SD</i> = 13.57）。</p>
+<p>資料涵蓋學員背景、訓練前後的電腦知識與網路使用分數、行動裝置素養、課程參與及學習表現。以下分析比較不同組別的學習時間與測驗表現，並探討哪些變項與整體數位素養及學員回報的就業幫助有關。</p></div>
+    <p class="apa-references"><a href="https://www.kaggle.com/datasets/ziya07/digital-literacy-education-dataset" target="_blank" rel="noopener noreferrer">Kaggle · Digital Literacy Education Dataset</a></p>
+  </article><article class="notebook narrative" id="apa-guide">
+    <header class="card-head"><div class="card-heading"><span class="label-pill">APA 第 7 版</span><h3>統計結果、表格與圖形的格式說明</h3></div></header>
+    <div class="apa-prose">
+      <p><strong>統計符號與小數位數</strong>　統計符號如 <i>M</i>、<i>SD</i>、<i>t</i>、<i>F</i>、<i>r</i>、<i>p</i> 與 <i>R</i>² 使用斜體，希臘字母如 β、χ² 與 η² 使用正體。相關係數和 <i>p</i> 值省略小數點前的 0，例如 <i>r</i> = .035 與 <i>p</i> = .263。小於 .001 的 <i>p</i> 值寫為 <i>p</i> &lt; .001。</p>
+      <p><strong>結果敘述</strong>　先交代分析對象、比較方向與主要發現，再列出檢定統計量、自由度及 <i>p</i> 值，並視分析方法補充效果量與信賴區間。以下以第 6 週的獨立樣本檢定為例。</p>
+      <p class="apa-example">鄉村學員的測驗平均分數比半鄉村學員高 0.20 分，95% CI [−1.44, 1.84]。組間差異未達統計顯著，<i>t</i>(552.44) = 0.24，<i>p</i> = .810，Cohen’s <i>d</i> = 0.017。</p>
+      <p><strong>表格與圖形</strong>　表與圖分別依正文首次提及的順序編號，編號用粗體，下一行以斜體寫標題。表格保留必要的水平線，圖形標明座標軸與單位。縮寫、資料來源與符號意義可在圖表下方的註解說明。本網頁沿用各週原稿的圖表編號。</p>
+    </div>
+    <p class="apa-references">
+      <a href="https://apastyle.apa.org/instructional-aids/numbers-statistics-guide.pdf" target="_blank" rel="noopener noreferrer">APA 數字與統計指南</a>
+      <a href="https://apastyle.apa.org/style-grammar-guidelines/tables-figures/tables" target="_blank" rel="noopener noreferrer">表格格式</a>
+      <a href="https://apastyle.apa.org/style-grammar-guidelines/tables-figures/figures" target="_blank" rel="noopener noreferrer">圖形格式</a>
+      <a href="https://apastyle.apa.org/jars/quant-table-1.pdf" target="_blank" rel="noopener noreferrer">量化研究報告準則</a>
+    </p>
+  </article><article class="notebook pink">
     <header class="card-head">
       <div class="card-heading"><span class="label">資料字典</span><h3 class="table-title">資料欄位名稱、說明、類型與單位</h3></div>
       <button id="copy-dictionary" type="button" class="button no-print"><span aria-hidden="true">⧉</span> 複製表格</button>
@@ -449,6 +489,43 @@
       <p id="no-fields" class="table-note" hidden>沒有符合的欄位，請調整關鍵字。</p>
     </div>
     <p class="table-note">資料來源：資料欄位表.docx（原始欄位表）。互動圖表與統計表以 CSV 原始資料及 R 原稿重建，各結果皆可查看 Word 原始圖檔。</p>
+  </article><article class="code-card chalk" id="week-1-setup">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>R 資料匯入、檢查與因子設定</h3></div>
+      <div class="card-actions no-print">
+        <button class="button copy-code" type="button">⧉ 複製程式碼</button>
+        <button class="button expand-code" type="button" aria-expanded="false">展開完整程式碼</button>
+      </div>
+    </header>
+    <div class="code-shell">
+      <div class="code-titlebar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span> R · 26 行</div>
+      <pre tabindex="0" aria-label="R 資料匯入、檢查與因子設定之 R 程式碼"><code>dataset <span class="syntax-operator">&lt;-</span> read.csv(<span class="syntax-string">&quot;digital_literacy_dataset.csv&quot;</span>, check.names = <span class="syntax-keyword">FALSE</span>)
+dim(dataset)
+colSums(is.na(dataset))
+stopifnot(nrow(dataset) <span class="syntax-operator">==</span> <span class="syntax-number">1000</span>, ncol(dataset) <span class="syntax-operator">==</span> <span class="syntax-number">23</span>,
+          !anyNA(dataset), !anyDuplicated(dataset$User_ID))
+
+dat <span class="syntax-operator">&lt;-</span> dataset
+ems <span class="syntax-operator">&lt;-</span> dataset
+dat$Gender <span class="syntax-operator">&lt;-</span> factor(dat$Gender, levels = c(<span class="syntax-string">&quot;Male&quot;</span>, <span class="syntax-string">&quot;Female&quot;</span>, <span class="syntax-string">&quot;Other&quot;</span>))
+dat$Education_Level <span class="syntax-operator">&lt;-</span> factor(dat$Education_Level,
+  levels = c(<span class="syntax-string">&quot;Primary&quot;</span>, <span class="syntax-string">&quot;Secondary&quot;</span>, <span class="syntax-string">&quot;High School&quot;</span>, <span class="syntax-string">&quot;None&quot;</span>))
+dat$Employment_Status <span class="syntax-operator">&lt;-</span> factor(dat$Employment_Status,
+  levels = c(<span class="syntax-string">&quot;Student&quot;</span>, <span class="syntax-string">&quot;Farmer&quot;</span>, <span class="syntax-string">&quot;Self-Employed&quot;</span>, <span class="syntax-string">&quot;Unemployed&quot;</span>, <span class="syntax-string">&quot;Other&quot;</span>))
+dat$Household_Income <span class="syntax-operator">&lt;-</span> factor(dat$Household_Income,
+  levels = c(<span class="syntax-string">&quot;Low&quot;</span>, <span class="syntax-string">&quot;Medium&quot;</span>, <span class="syntax-string">&quot;High&quot;</span>))
+dat$Location_Type <span class="syntax-operator">&lt;-</span> factor(dat$Location_Type, levels = c(<span class="syntax-string">&quot;Rural&quot;</span>, <span class="syntax-string">&quot;Semi-Rural&quot;</span>))
+dat$Engagement_Level <span class="syntax-operator">&lt;-</span> factor(dat$Engagement_Level,
+  levels = c(<span class="syntax-string">&quot;Low&quot;</span>, <span class="syntax-string">&quot;Medium&quot;</span>, <span class="syntax-string">&quot;High&quot;</span>))
+dat$Employment_Impact_bin <span class="syntax-operator">&lt;-</span> as.integer(dat$Employment_Impact <span class="syntax-operator">==</span> <span class="syntax-string">&quot;Yes&quot;</span>)
+table(dat$Employment_Impact, dat$Employment_Impact_bin)
+
+<span class="syntax-comment"># 另建中文標籤版本，供中文圖表使用</span>
+dat_zh <span class="syntax-operator">&lt;-</span> dat
+levels(dat_zh$Location_Type) <span class="syntax-operator">&lt;-</span> c(<span class="syntax-string">&quot;鄉村&quot;</span>, <span class="syntax-string">&quot;半鄉村&quot;</span>)
+levels(dat_zh$Engagement_Level) <span class="syntax-operator">&lt;-</span> c(<span class="syntax-string">&quot;低&quot;</span>, <span class="syntax-string">&quot;中&quot;</span>, <span class="syntax-string">&quot;高&quot;</span>)
+levels(dat_zh$Employment_Status) <span class="syntax-operator">&lt;-</span> c(<span class="syntax-string">&quot;學生&quot;</span>, <span class="syntax-string">&quot;農民&quot;</span>, <span class="syntax-string">&quot;自營工作者&quot;</span>, <span class="syntax-string">&quot;未就業&quot;</span>, <span class="syntax-string">&quot;其他&quot;</span>)</code></pre>
+    </div>
   </article>
     <nav class="chapter-pager no-print" aria-label="章節翻頁">
     <button class="button neutral" type="button" disabled>← 上一頁</button>
@@ -460,13 +537,16 @@
     <header class="chapter-head notebook">
     <div class="eyebrow"><span class="chapter-chip">CHAPTER II</span><span>8 個程式碼區塊・7 張圖表</span></div>
     <h2 tabindex="-1">第2週：描述性統計與流病測量指標</h2>
-    
+    <p>從測驗分數、每個模組的學習時間與職業分布，了解學員的學習情形，並比較兩種居住地的就業影響比例。</p>
     
     <details class="section-index no-print">
       <summary>本週分析項目（8 項）</summary>
-      <ul><li><a href="#week-2-setup">前置作業：套件載入與資料整理</a></li><li><a href="#week-2-section-1">表1. 主要連續變項描述統計</a></li><li><a href="#week-2-section-2">表2. 各職業每模組平均花費時間統計</a></li><li><a href="#week-2-section-3">表3. 職業分布</a></li><li><a href="#week-2-section-4">圖1. 測驗表現分布</a></li><li><a href="#week-2-section-5">圖2. 各職業測驗表現盒鬚圖</a></li><li><a href="#week-2-section-6">圖3. 職業人數分布長條圖</a></li><li><a href="#week-2-section-7">表4. 職業傷害流病測量指標</a></li></ul>
+      <ul><li><a href="#week-2-setup">前置作業：套件載入與資料整理</a></li><li><a href="#week-2-section-1">表1. 主要連續變項描述統計</a></li><li><a href="#week-2-section-2">表2. 各職業每模組平均花費時間統計</a></li><li><a href="#week-2-section-3">表3. 職業分布</a></li><li><a href="#week-2-section-4">圖1. 測驗表現分布</a></li><li><a href="#week-2-section-5">圖2. 各職業測驗表現盒鬚圖</a></li><li><a href="#week-2-section-6">圖3. 職業人數分布長條圖</a></li><li><a href="#week-2-section-7">表4. 職業傷害流病測量指標</a></li><li><a href="#apa-1">APA · 主要連續變項的描述統計</a></li><li><a href="#apa-2">APA · 不同職業的每模組平均花費時間</a></li><li><a href="#apa-3">APA · 職業分布</a></li><li><a href="#apa-7">APA · 學員回報訓練對就業有幫助的比例</a></li></ul>
     </details>
-    <div class="chapter-tools no-print"><button class="button neutral expand-all" type="button">展開全部程式碼</button></div>
+    <div class="chapter-tools no-print">
+      <a class="button" href="#apa-1">查看 APA 結果</a>
+      <button class="button neutral expand-all" type="button">展開全部程式碼</button>
+    </div>
   
   </header>
     <article class="code-card chalk" id="week-2-setup">
@@ -687,6 +767,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表1. 主要連續變項描述統計">
@@ -695,6 +776,15 @@ data.frame(
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 590 × 430 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-1">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>主要連續變項的描述統計</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>在 1,000 名學員中，整體數位素養平均為 60.23 分（<i>SD</i> = 10.29），中位數為 60.30 分，分數介於 32.40 至 89.90 分。測驗表現的平均數為 80.32 分（<i>SD</i> = 11.97），中位數為 81 分。兩項分數的平均數都接近中位數（表 1）。</p>
+<p>學員平均完成 10.02 個課程模組（<i>SD</i> = 3.19），每個模組平均花費 20.01 分鐘（<i>SD</i> = 5.81）。表 1 中八項指標的偏態係數介於 −0.04 至 0.05，顯示各分布大致對稱。</p></div>
+    
   </article>
 <article class="code-card chalk" id="week-2-section-2">
     <header class="card-head">
@@ -839,6 +929,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表2. 不同職業每模組平均花費時間描述統計">
@@ -847,6 +938,14 @@ data.frame(
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 396 × 317 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-2">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>不同職業的每模組平均花費時間</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>自營工作者每個模組的平均花費時間最長（<i>M</i> = 20.52 分鐘，<i>SD</i> = 6.05），農民最短（<i>M</i> = 19.69 分鐘，<i>SD</i> = 5.69）。其餘三組的平均時間介於 19.88 至 20.04 分鐘。五組平均時間的最大差距約為 0.84 分鐘（表 2）。</p></div>
+    
   </article>
 <article class="code-card chalk" id="week-2-section-3">
     <header class="card-head">
@@ -948,6 +1047,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表3. 職業分布">
@@ -956,6 +1056,14 @@ data.frame(
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 286 × 285 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-3">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>職業分布</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>未就業者占全體學員的比例最高（<i>n</i> = 245，24.5%），其次為自營工作者（<i>n</i> = 199，19.9%）及農民（<i>n</i> = 194，19.4%）。其他職業占 18.6%（<i>n</i> = 186），學生占 17.6%（<i>n</i> = 176）。依表 3 的排列順序，前三類的累積比例為 56.9%。</p></div>
+    
   </article>
 <article class="code-card chalk" id="week-2-section-4">
     <header class="card-head">
@@ -1023,6 +1131,7 @@ data.frame(
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 陶棕色虛線代表平均數，深紫色點線代表中位數。N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖1. 測驗表現分布">
@@ -1032,6 +1141,7 @@ data.frame(
       <figcaption class="image-caption">Word 原始輸出圖檔 · 610 × 819 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-2-section-5">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>圖2. 各職業測驗表現盒鬚圖</h3></div>
@@ -1089,6 +1199,7 @@ data.frame(
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 中線 = 中位數；盒子範圍 = IQR；點 = 個別觀察值。N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖2. 不同職業測驗表現分布比較">
@@ -1098,6 +1209,7 @@ data.frame(
       <figcaption class="image-caption">Word 原始輸出圖檔 · 610 × 819 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-2-section-6">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>圖3. 職業人數分布長條圖</h3></div>
@@ -1158,6 +1270,7 @@ data.frame(
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖3. 職業分布">
@@ -1167,6 +1280,7 @@ data.frame(
       <figcaption class="image-caption">Word 原始輸出圖檔 · 610 × 819 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-2-section-7">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表4. 職業傷害流病測量指標</h3></div>
@@ -1284,6 +1398,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表4. 數位素養學員就業影響測量指標">
@@ -1292,6 +1407,14 @@ data.frame(
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 610 × 257 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-7">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>學員回報訓練對就業有幫助的比例</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>整體而言，295 名學員回報訓練對就業有幫助，占全體的 29.5%。鄉村地區有 205 人（205/702，29.2%）回答 Yes，半鄉村地區有 90 人（90/298，30.2%）。以半鄉村為參照組，鄉村的比例比值為 0.97，兩組比例相差約 1.0 個百分點（表 4）。</p></div>
+    
   </article>
     <nav class="chapter-pager no-print" aria-label="章節翻頁">
     <a class="button neutral chapter-link" href="#week-1">← 上一頁</a>
@@ -1303,13 +1426,16 @@ data.frame(
     <header class="chapter-head notebook">
     <div class="eyebrow"><span class="chapter-chip">CHAPTER III</span><span>7 個程式碼區塊・6 張圖表</span></div>
     <h2 tabindex="-1">第3週：資料視覺化</h2>
-    
+    <p>以直方圖、密度圖、盒鬚圖、長條圖及散點圖觀察分布、組別差異與變項間的關係。</p>
     
     <details class="section-index no-print">
       <summary>本週分析項目（7 項）</summary>
-      <ul><li><a href="#week-3-setup">前置作業：套件載入與資料整理</a></li><li><a href="#week-3-section-1">圖1. 直方圖：連續變項分布</a></li><li><a href="#week-3-section-2">圖2. 密度圖：比較分組分布</a></li><li><a href="#week-3-section-3">圖3. 盒鬚圖：分組比較</a></li><li><a href="#week-3-section-4">表1. 各職級描述統計（配合圖3）</a></li><li><a href="#week-3-section-5">圖4. 長條圖：類別變項分布</a></li><li><a href="#week-3-section-6">圖5. 散點圖：兩個連續變項的關係</a></li></ul>
+      <ul><li><a href="#week-3-setup">前置作業：套件載入與資料整理</a></li><li><a href="#week-3-section-1">圖1. 直方圖：連續變項分布</a></li><li><a href="#week-3-section-2">圖2. 密度圖：比較分組分布</a></li><li><a href="#week-3-section-3">圖3. 盒鬚圖：分組比較</a></li><li><a href="#week-3-section-4">表1. 各職級描述統計（配合圖3）</a></li><li><a href="#week-3-section-5">圖4. 長條圖：類別變項分布</a></li><li><a href="#week-3-section-6">圖5. 散點圖：兩個連續變項的關係</a></li><li><a href="#apa-8">APA · 測驗表現的直方圖</a></li><li><a href="#apa-9">APA · 各職業學習時間的密度分布</a></li><li><a href="#apa-11">APA · 盒鬚圖與各組四分位數</a></li><li><a href="#apa-12">APA · 職業人數的長條圖</a></li><li><a href="#apa-13">APA · 適應力評分與技能應用程度的散點圖</a></li></ul>
     </details>
-    <div class="chapter-tools no-print"><button class="button neutral expand-all" type="button">展開全部程式碼</button></div>
+    <div class="chapter-tools no-print">
+      <a class="button" href="#apa-8">查看 APA 結果</a>
+      <button class="button neutral expand-all" type="button">展開全部程式碼</button>
+    </div>
   
   </header>
     <article class="code-card chalk" id="week-3-setup">
@@ -1408,6 +1534,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 陶棕色虛線代表平均數，深紫色點線代表中位數。N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖1. 測驗表現分布">
@@ -1416,6 +1543,14 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 749 × 648 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-8">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>測驗表現的直方圖</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>測驗分數介於 60 至 100 分。以 20 個組距繪製直方圖時，約 77.89 至 80.00 分的區間人數最多（<i>n</i> = 64）。平均數（<i>M</i> = 80.32）與中位數（<i>Mdn</i> = 81）相近，偏態係數為 −0.02，整體分布大致對稱（圖 1）。</p></div>
+    
   </article>
 <article class="code-card chalk" id="week-3-section-2">
     <header class="card-head">
@@ -1469,6 +1604,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 各色區域代表不同職業的分布形狀。N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖2. 各職業每模組平均花費時間密度分布">
@@ -1477,6 +1613,14 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 749 × 648 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-9">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>各職業學習時間的密度分布</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>各職業的每模組平均花費時間主要落在 10 至 30 分鐘，五條密度曲線大幅重疊（圖 2）。學生組的最高密度約在 24.9 分鐘，未就業組約在 13.9 分鐘。密度圖呈現各組內的分布形狀，曲線高度反映相對集中程度。</p></div>
+    
   </article>
 <article class="code-card chalk" id="week-3-section-3">
     <header class="card-head">
@@ -1535,6 +1679,7 @@ geom_boxplot(alpha = <span class="syntax-number">0.6</span>,
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 中線 = 中位數；盒子範圍 = IQR；點 = 個別觀察值。N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖2. 不同職業每模組平均花費時間比較">
@@ -1544,6 +1689,7 @@ geom_boxplot(alpha = <span class="syntax-number">0.6</span>,
       <figcaption class="image-caption">Word 原始輸出圖檔 · 749 × 648 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-3-section-4">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表1. 各職級描述統計（配合圖3）</h3></div>
@@ -1687,6 +1833,7 @@ geom_boxplot(alpha = <span class="syntax-number">0.6</span>,
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表2. 不同職業每模組平均花費時間描述統計">
@@ -1695,6 +1842,14 @@ geom_boxplot(alpha = <span class="syntax-number">0.6</span>,
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 406 × 313 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-11">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>盒鬚圖與各組四分位數</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>五種職業的每模組花費時間中位數介於 19.62 至 20.49 分鐘。學生組的第 25 與第 75 百分位數分別為 14.78 與 25.13 分鐘，自營工作者組則為 15.20 與 25.73 分鐘。兩組盒體大幅重疊，各組內部的時間差異明顯大於中位數之間的差距。</p></div>
+    
   </article>
 <article class="code-card chalk" id="week-3-section-5">
     <header class="card-head">
@@ -1756,6 +1911,7 @@ geom_boxplot(alpha = <span class="syntax-number">0.6</span>,
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖3. 職業分布">
@@ -1764,6 +1920,14 @@ geom_boxplot(alpha = <span class="syntax-number">0.6</span>,
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 749 × 648 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-12">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>職業人數的長條圖</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>長條圖中，未就業者（24.5%）與學生（17.6%）分別是占比最高與最低的兩組，兩者相差 6.9 個百分點，即 69 人。其餘三組的占比均接近兩成。</p></div>
+    
   </article>
 <article class="code-card chalk" id="week-3-section-6">
     <header class="card-head">
@@ -1821,6 +1985,7 @@ geom_boxplot(alpha = <span class="syntax-number">0.6</span>,
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 趨勢線以全體資料估計。陰影為 95% 信賴區間。N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖5. 適應力評分與技能應用程度的關係">
@@ -1829,6 +1994,14 @@ geom_boxplot(alpha = <span class="syntax-number">0.6</span>,
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 916 × 648 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-13">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>適應力評分與技能應用程度的散點圖</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>各職業學員的資料點在圖中交錯分布。當適應力評分由 50 分增加到 100 分時，全體線性趨勢線對應的技能應用預測分數僅由 74.66 分增加至 76.48 分。點群的分散程度與平緩的斜率顯示，兩項評分的線性關係很弱（圖 5）。</p></div>
+    
   </article>
     <nav class="chapter-pager no-print" aria-label="章節翻頁">
     <a class="button neutral chapter-link" href="#week-2">← 上一頁</a>
@@ -1840,13 +2013,16 @@ geom_boxplot(alpha = <span class="syntax-number">0.6</span>,
     <header class="chapter-head notebook">
     <div class="eyebrow"><span class="chapter-chip">CHAPTER IV</span><span>7 個程式碼區塊・5 張圖表</span></div>
     <h2 tabindex="-1">第4週：機率分布與抽樣理論</h2>
-    
+    <p>比較常態分布與 t 分布，模擬不同樣本數下的抽樣分布，並估計整體數位素養的平均數及信賴區間。</p>
     
     <details class="section-index no-print">
       <summary>本週分析項目（7 項）</summary>
-      <ul><li><a href="#week-4-setup">前置作業：套件載入與資料整理</a></li><li><a href="#week-4-section-1">圖1. 常態分布與 68-95-99.7 法則</a></li><li><a href="#week-4-section-2">圖2. t 分布 vs 標準常態分布</a></li><li><a href="#week-4-section-3">圖3. 中央極限定理示範</a></li><li><a href="#week-4-section-4">信賴區間計算</a></li><li><a href="#week-4-section-5">表1. 各職級平均數與 95% 信賴區間</a></li><li><a href="#week-4-section-6">圖4. 各職級平均數與 95% CI 點圖</a></li></ul>
+      <ul><li><a href="#week-4-setup">前置作業：套件載入與資料整理</a></li><li><a href="#week-4-section-1">圖1. 常態分布與 68-95-99.7 法則</a></li><li><a href="#week-4-section-2">圖2. t 分布 vs 標準常態分布</a></li><li><a href="#week-4-section-3">圖3. 中央極限定理示範</a></li><li><a href="#week-4-section-4">信賴區間計算</a></li><li><a href="#week-4-section-5">表1. 各職級平均數與 95% 信賴區間</a></li><li><a href="#week-4-section-6">圖4. 各職級平均數與 95% CI 點圖</a></li><li><a href="#apa-18">APA · 機率分布、抽樣與平均數的信賴區間</a></li></ul>
     </details>
-    <div class="chapter-tools no-print"><button class="button neutral expand-all" type="button">展開全部程式碼</button></div>
+    <div class="chapter-tools no-print">
+      <a class="button" href="#apa-18">查看 APA 結果</a>
+      <button class="button neutral expand-all" type="button">展開全部程式碼</button>
+    </div>
   
   </header>
     <article class="code-card chalk" id="week-4-setup">
@@ -1951,6 +2127,7 @@ ggplot(df_norm, aes(x, y)) <span class="syntax-operator">+</span>
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 由深至淺的藍綠區域依序表示 μ ± 1σ（68.3%）、μ ± 2σ（95.4%）與 μ ± 3σ（99.7%）。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖1. 常態分布與 68-95-99.7 法則">
@@ -1960,6 +2137,7 @@ ggplot(df_norm, aes(x, y)) <span class="syntax-operator">+</span>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 628 × 819 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-4-section-2">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>圖2. t 分布 vs 標準常態分布</h3></div>
@@ -2026,6 +2204,7 @@ ggplot(df_t, aes(x, y, color = dist, linetype = dist)) <span class="syntax-opera
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. df 越小，尾部越厚；df ≥ 30 時 t 分布近似標準常態。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖2. t 分布與標準常態分布的比較">
@@ -2035,6 +2214,7 @@ ggplot(df_t, aes(x, y, color = dist, linetype = dist)) <span class="syntax-opera
       <figcaption class="image-caption">Word 原始輸出圖檔 · 628 × 819 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-4-section-3">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>圖3. 中央極限定理示範</h3></div>
@@ -2102,6 +2282,7 @@ ggplot(clt_df, aes(x = mean)) <span class="syntax-operator">+</span>
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 每個情境模擬 1,000 次抽樣。陶棕色曲線為核密度估計。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖3. 中央極限定理示範">
@@ -2111,6 +2292,7 @@ ggplot(clt_df, aes(x = mean)) <span class="syntax-operator">+</span>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 628 × 819 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-4-section-4">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>信賴區間計算</h3></div>
@@ -2244,6 +2426,7 @@ cat(<span class="syntax-string">&quot;95% CI：[&quot;</span>, round(ci_lower, <
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表1. 各參與程度整體數位素養分數平均數與 95% 信賴區間">
@@ -2253,6 +2436,7 @@ cat(<span class="syntax-string">&quot;95% CI：[&quot;</span>, round(ci_lower, <
       <figcaption class="image-caption">Word 原始輸出圖檔 · 412 × 207 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-4-section-6">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>圖4. 各職級平均數與 95% CI 點圖</h3></div>
@@ -2313,6 +2497,7 @@ cat(<span class="syntax-string">&quot;95% CI：[&quot;</span>, round(ci_lower, <
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 點 = 樣本平均數；誤差線 = 95% 信賴區間。N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖4. 各參與程度整體數位素養分數平均數與 95% 信賴區間">
@@ -2321,6 +2506,16 @@ cat(<span class="syntax-string">&quot;95% CI：[&quot;</span>, round(ci_lower, <
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 628 × 819 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-18">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>機率分布、抽樣與平均數的信賴區間</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>整體數位素養平均為 60.23 分（<i>SD</i> = 10.29），母體平均數的 95% 信賴區間（CI）為 [59.59, 60.87]。在實際樣本中，落在平均數上下 1、2、3 個標準差內的比例分別為 67.5%、95.3% 與 100%，接近圖 1 的理論常態分布比例。</p>
+<p>圖 2 中，自由度為 5 的 <i>t</i> 分布尾端較厚，自由度為 30 時更接近標準常態分布。圖 3 以指數分布進行模擬，各情境重複抽樣 1,000 次。當每次抽樣人數由 5 增為 100，樣本平均數的標準差由 4.59 降至 0.99，分布也更集中於母體平均數 10 附近。</p>
+<p>低、中、高參與程度學員的平均數依序為 60.86、60.08 及 59.55 分，95% CI 分別為 [59.72, 61.99]、[59.15, 61.01] 與 [58.16, 60.94]（表 1、圖 4）。這些區間描述各組平均數的估計精度。</p></div>
+    
   </article>
     <nav class="chapter-pager no-print" aria-label="章節翻頁">
     <a class="button neutral chapter-link" href="#week-3">← 上一頁</a>
@@ -2332,13 +2527,16 @@ cat(<span class="syntax-string">&quot;95% CI：[&quot;</span>, round(ci_lower, <
     <header class="chapter-head notebook">
     <div class="eyebrow"><span class="chapter-chip">CHAPTER V</span><span>7 個程式碼區塊・6 張圖表</span></div>
     <h2 tabindex="-1">第5週：相關分析</h2>
-    
+    <p>以 Pearson 與 Spearman 相關分析檢視適應力評分與技能應用程度的關係，再以相關矩陣比較七個變項。</p>
     
     <details class="section-index no-print">
       <summary>本週分析項目（7 項）</summary>
-      <ul><li><a href="#week-5-setup">前置作業：套件載入與資料整理</a></li><li><a href="#week-5-section-1">圖1. 散點圖（分析前必做）</a></li><li><a href="#week-5-section-2">表1. 常態性檢定結果</a></li><li><a href="#week-5-section-3">表2. Pearson 相關分析結果</a></li><li><a href="#week-5-section-4">表3. Spearman 相關分析結果</a></li><li><a href="#week-5-section-5">表4. 相關矩陣（APA 格式）</a></li><li><a href="#week-5-section-6">圖2. 相關矩陣熱圖</a></li></ul>
+      <ul><li><a href="#week-5-setup">前置作業：套件載入與資料整理</a></li><li><a href="#week-5-section-1">圖1. 散點圖（分析前必做）</a></li><li><a href="#week-5-section-2">表1. 常態性檢定結果</a></li><li><a href="#week-5-section-3">表2. Pearson 相關分析結果</a></li><li><a href="#week-5-section-4">表3. Spearman 相關分析結果</a></li><li><a href="#week-5-section-5">表4. 相關矩陣（APA 格式）</a></li><li><a href="#week-5-section-6">圖2. 相關矩陣熱圖</a></li><li><a href="#apa-24">APA · Pearson 與 Spearman 相關分析</a></li></ul>
     </details>
-    <div class="chapter-tools no-print"><button class="button neutral expand-all" type="button">展開全部程式碼</button></div>
+    <div class="chapter-tools no-print">
+      <a class="button" href="#apa-24">查看 APA 結果</a>
+      <button class="button neutral expand-all" type="button">展開全部程式碼</button>
+    </div>
   
   </header>
     <article class="code-card chalk" id="week-5-setup">
@@ -2415,6 +2613,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 趨勢線表示線性關係。陰影為 95% 信賴區間。N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖5. 適應力評分與技能應用程度的關係">
@@ -2424,6 +2623,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       <figcaption class="image-caption">Word 原始輸出圖檔 · 821 × 648 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-5-section-2">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表1. 常態性檢定結果</h3></div>
@@ -2522,6 +2722,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表1. Shapiro-Wilk 常態性檢定結果">
@@ -2531,6 +2732,7 @@ data.frame(
       <figcaption class="image-caption">Word 原始輸出圖檔 · 422 × 170 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-5-section-3">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表2. Pearson 相關分析結果</h3></div>
@@ -2643,6 +2845,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表2. 適應力評分與技能應用程度的 Pearson 相關分析">
@@ -2652,6 +2855,7 @@ data.frame(
       <figcaption class="image-caption">Word 原始輸出圖檔 · 597 × 138 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-5-section-4">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表3. Spearman 相關分析結果</h3></div>
@@ -2755,6 +2959,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表3. 適應力評分與技能應用程度的 Spearman 相關分析">
@@ -2764,6 +2969,7 @@ data.frame(
       <figcaption class="image-caption">Word 原始輸出圖檔 · 513 × 135 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-5-section-5">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表4. 相關矩陣（APA 格式）</h3></div>
@@ -2918,6 +3124,7 @@ cor_df <span class="syntax-operator">|&gt;</span>
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表4. 主要研究變項相關矩陣">
@@ -2927,6 +3134,7 @@ cor_df <span class="syntax-operator">|&gt;</span>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 587 × 372 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-5-section-6">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>圖2. 相關矩陣熱圖</h3></div>
@@ -2976,6 +3184,7 @@ title(<span class="syntax-string">&quot;圖2. 主要變項相關矩陣熱圖&quo
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. Pearson 相關係數依階層式分群排序（hclust）。陶土色表示負相關，藍綠色表示正相關。N = 1,000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖2. 主要變項相關矩陣熱圖">
@@ -2984,6 +3193,16 @@ title(<span class="syntax-string">&quot;圖2. 主要變項相關矩陣熱圖&quo
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 518 × 783 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-24">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>Pearson 與 Spearman 相關分析</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>Shapiro–Wilk 檢定顯示，訓練前與訓練後的基礎電腦知識分數均偏離常態分布（<i>W</i> = .953 與 .986，兩者皆 <i>p</i> &lt; .001）。表 1 檢查的是電腦知識分數。另以原始資料檢查適應力評分及技能應用程度，兩者也都偏離常態（<i>W</i> = .960 與 .952，兩者皆 <i>p</i> &lt; .001）。</p>
+<p>適應力評分與技能應用程度的 Pearson 相關很弱，<i>r</i>(998) = .035，95% CI [−.027, .097]，<i>p</i> = .263。Spearman 等級相關結果相近，ρ = .037，<i>p</i> = .245。兩項分析均未達統計顯著（表 2、表 3）。</p>
+<p>七個變項的相關矩陣中，非對角線的相關係數介於 −.062 至 .053。絕對值最大的係數來自每模組平均花費時間與參與課程次數，<i>r</i> = −.062（表 4、圖 2）。</p></div>
+    
   </article>
     <nav class="chapter-pager no-print" aria-label="章節翻頁">
     <a class="button neutral chapter-link" href="#week-4">← 上一頁</a>
@@ -2995,13 +3214,16 @@ title(<span class="syntax-string">&quot;圖2. 主要變項相關矩陣熱圖&quo
     <header class="chapter-head notebook">
     <div class="eyebrow"><span class="chapter-chip">CHAPTER VI</span><span>8 個程式碼區塊・7 張圖表</span></div>
     <h2 tabindex="-1">第6週：獨立樣本 t 檢定與成對 t 檢定</h2>
-    
+    <p>以 Welch 獨立樣本 t 檢定比較兩種居住地的測驗表現，再以成對 t 檢定比較同一學員的訓練前後網路使用分數。</p>
     
     <details class="section-index no-print">
       <summary>本週分析項目（8 項）</summary>
-      <ul><li><a href="#week-6-setup">前置作業：套件載入與資料整理</a></li><li><a href="#week-6-section-1">圖1. 描述性統計盒鬚圖</a></li><li><a href="#week-6-section-2">表1. 各組描述統計</a></li><li><a href="#week-6-section-3">常態性檢定</a></li><li><a href="#week-6-section-4">執行獨立樣本 t 檢定</a></li><li><a href="#week-6-section-5">成對 t 檢定</a></li><li><a href="#week-6-section-6">表4. 前後測描述統計</a></li><li><a href="#week-6-section-7">執行成對 t 檢定</a></li></ul>
+      <ul><li><a href="#week-6-setup">前置作業：套件載入與資料整理</a></li><li><a href="#week-6-section-1">圖1. 描述性統計盒鬚圖</a></li><li><a href="#week-6-section-2">表1. 各組描述統計</a></li><li><a href="#week-6-section-3">常態性檢定</a></li><li><a href="#week-6-section-4">執行獨立樣本 t 檢定</a></li><li><a href="#week-6-section-5">成對 t 檢定</a></li><li><a href="#week-6-section-6">表4. 前後測描述統計</a></li><li><a href="#week-6-section-7">執行成對 t 檢定</a></li><li><a href="#apa-28">APA · 不同居住地的測驗表現</a></li><li><a href="#apa-31">APA · 訓練前後網路使用分數的成對比較</a></li></ul>
     </details>
-    <div class="chapter-tools no-print"><button class="button neutral expand-all" type="button">展開全部程式碼</button></div>
+    <div class="chapter-tools no-print">
+      <a class="button" href="#apa-28">查看 APA 結果</a>
+      <button class="button neutral expand-all" type="button">展開全部程式碼</button>
+    </div>
   
   </header>
     <article class="code-card chalk" id="week-6-setup">
@@ -3087,6 +3309,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 中線 = 中位數；盒子範圍 = IQR。N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖1. 不同居住地類型的測驗表現比較">
@@ -3096,6 +3319,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       <figcaption class="image-caption">Word 原始輸出圖檔 · 517 × 495 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-6-section-2">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表1. 各組描述統計</h3></div>
@@ -3218,6 +3442,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
 </table>
 </div></div>
     </div>
+    <p class="result-check"><strong>資料核對</strong>　表 1 的測驗表現以「分」為單位。原表註記中的「分鐘」對應學習時間變項。</p>
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表1. 不同居住地類型的測驗表現描述統計">
@@ -3227,6 +3452,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       <figcaption class="image-caption">Word 原始輸出圖檔 · 362 × 197 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-6-section-3">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>常態性檢定</h3></div>
@@ -3321,6 +3547,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表2. Shapiro-Wilk 常態性檢定">
@@ -3330,6 +3557,7 @@ data.frame(
       <figcaption class="image-caption">Word 原始輸出圖檔 · 221 × 168 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-6-section-4">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>執行獨立樣本 t 檢定</h3></div>
@@ -3445,6 +3673,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表3. 獨立樣本 t 檢定結果：不同居住地類型測驗表現比較">
@@ -3453,6 +3682,15 @@ data.frame(
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 627 × 130 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-28">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>不同居住地的測驗表現</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>鄉村學員（<i>n</i> = 702）的測驗平均分數為 80.38 分（<i>SD</i> = 11.92），半鄉村學員（<i>n</i> = 298）為 80.18 分（<i>SD</i> = 12.10）。兩組分數的 Shapiro–Wilk 檢定均達顯著（<i>p</i> &lt; .001）。</p>
+<p>Welch 獨立樣本 <i>t</i> 檢定顯示，鄉村組比半鄉村組平均高 0.20 分，95% CI [−1.44, 1.84]。差異未達統計顯著，<i>t</i>(552.44) = 0.24，<i>p</i> = .810，Cohen’s <i>d</i> = 0.017（表 3）。</p></div>
+    
   </article>
 <article class="code-card chalk" id="week-6-section-5">
     <header class="card-head">
@@ -3518,6 +3756,7 @@ ggplot(dat_long, aes(x = time, y = score, group = User_ID)) <span class="syntax-
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 淺色細線表示個別學員的變化，陶棕色粗線表示全體平均數。N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖2. 訓練前後網路使用分數變化">
@@ -3527,6 +3766,7 @@ ggplot(dat_long, aes(x = time, y = score, group = User_ID)) <span class="syntax-
       <figcaption class="image-caption">Word 原始輸出圖檔 · 727 × 493 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-6-section-6">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表4. 前後測描述統計</h3></div>
@@ -3640,6 +3880,7 @@ ggplot(dat_long, aes(x = time, y = score, group = User_ID)) <span class="syntax-
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表4. 訓練前後網路使用分數描述統計">
@@ -3649,6 +3890,7 @@ ggplot(dat_long, aes(x = time, y = score, group = User_ID)) <span class="syntax-
       <figcaption class="image-caption">Word 原始輸出圖檔 · 340 × 205 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-6-section-7">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>執行成對 t 檢定</h3></div>
@@ -3771,6 +4013,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    <p class="result-check"><strong>資料核對</strong>　原表註記寫 N = 200。依原始 CSV、表 4 的樣本數與表 5 的自由度 999，本次成對分析使用 1,000 組資料。</p>
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表5. 成對 t 檢定結果：網路使用分數訓練前後比較">
@@ -3779,6 +4022,14 @@ data.frame(
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 620 × 131 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-31">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>訓練前後網路使用分數的成對比較</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>同一批 1,000 名學員的網路使用分數由訓練前的 24.82 分（<i>SD</i> = 15.05）上升至訓練後的 60.01 分（<i>SD</i> = 17.65）。以訓練後減訓練前計算，平均差值為 35.19 分（<i>SD</i> = 9.01），95% CI [34.63, 35.75]。成對樣本 <i>t</i> 檢定顯示差異達統計顯著，<i>t</i>(999) = 123.48，<i>p</i> &lt; .001，Cohen’s <i>d</i> = 3.905（表 4、表 5、圖 2）。</p></div>
+    
   </article>
     <nav class="chapter-pager no-print" aria-label="章節翻頁">
     <a class="button neutral chapter-link" href="#week-5">← 上一頁</a>
@@ -3790,13 +4041,16 @@ data.frame(
     <header class="chapter-head notebook">
     <div class="eyebrow"><span class="chapter-chip">CHAPTER VII</span><span>8 個程式碼區塊・7 張圖表</span></div>
     <h2 tabindex="-1">第7週：單因子變異數分析</h2>
-    
+    <p>比較五種職業的每模組平均花費時間，檢查常態性與變異數同質性，並以 Tukey HSD 進行兩兩比較。</p>
     
     <details class="section-index no-print">
       <summary>本週分析項目（8 項）</summary>
-      <ul><li><a href="#week-7-setup">前置作業：套件載入與資料整理</a></li><li><a href="#week-7-section-1">圖1. 各組分布盒鬚圖</a></li><li><a href="#week-7-section-2">表1. 各組描述統計</a></li><li><a href="#week-7-section-3">表2. 假設檢查</a></li><li><a href="#week-7-section-4">Levene 方差同質性檢定</a></li><li><a href="#week-7-section-5">表4. 單因子 ANOVA 摘要表</a></li><li><a href="#week-7-section-6">表5. Tukey HSD 事後比較</a></li><li><a href="#week-7-section-7">圖2. 事後比較平均數與 95% CI 圖</a></li></ul>
+      <ul><li><a href="#week-7-setup">前置作業：套件載入與資料整理</a></li><li><a href="#week-7-section-1">圖1. 各組分布盒鬚圖</a></li><li><a href="#week-7-section-2">表1. 各組描述統計</a></li><li><a href="#week-7-section-3">表2. 假設檢查</a></li><li><a href="#week-7-section-4">Levene 方差同質性檢定</a></li><li><a href="#week-7-section-5">表4. 單因子 ANOVA 摘要表</a></li><li><a href="#week-7-section-6">表5. Tukey HSD 事後比較</a></li><li><a href="#week-7-section-7">圖2. 事後比較平均數與 95% CI 圖</a></li><li><a href="#apa-38">APA · 單因子變異數分析與 Tukey HSD 事後比較</a></li></ul>
     </details>
-    <div class="chapter-tools no-print"><button class="button neutral expand-all" type="button">展開全部程式碼</button></div>
+    <div class="chapter-tools no-print">
+      <a class="button" href="#apa-38">查看 APA 結果</a>
+      <button class="button neutral expand-all" type="button">展開全部程式碼</button>
+    </div>
   
   </header>
     <article class="code-card chalk" id="week-7-setup">
@@ -3892,6 +4146,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 中線 = 中位數；菱形 = 平均數；盒子範圍 = IQR。N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖1. 不同職業每模組平均花費時間分布">
@@ -3901,6 +4156,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       <figcaption class="image-caption">Word 原始輸出圖檔 · 861 × 493 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-7-section-2">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表1. 各組描述統計</h3></div>
@@ -4044,6 +4300,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表1. 不同職業每模組平均花費時間描述統計">
@@ -4053,6 +4310,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       <figcaption class="image-caption">Word 原始輸出圖檔 · 397 × 315 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-7-section-3">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表2. 假設檢查</h3></div>
@@ -4159,6 +4417,7 @@ sw_results <span class="syntax-operator">|&gt;</span>
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表2. 各組 Shapiro-Wilk 常態性檢定">
@@ -4168,6 +4427,7 @@ sw_results <span class="syntax-operator">|&gt;</span>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 256 × 290 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-7-section-4">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>Levene 方差同質性檢定</h3></div>
@@ -4265,6 +4525,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表3. Levene 方差同質性檢定">
@@ -4274,6 +4535,7 @@ data.frame(
       <figcaption class="image-caption">Word 原始輸出圖檔 · 477 × 130 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-7-section-5">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表4. 單因子 ANOVA 摘要表</h3></div>
@@ -4413,6 +4675,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表4. 單因子 ANOVA 摘要表：各職業每模組平均花費時間比較">
@@ -4422,6 +4685,7 @@ data.frame(
       <figcaption class="image-caption">Word 原始輸出圖檔 · 616 × 207 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-7-section-6">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表5. Tukey HSD 事後比較</h3></div>
@@ -4574,6 +4838,7 @@ tukey_df <span class="syntax-operator">|&gt;</span>
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表5. Tukey HSD 事後比較結果">
@@ -4583,6 +4848,7 @@ tukey_df <span class="syntax-operator">|&gt;</span>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 545 × 477 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-7-section-7">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>圖2. 事後比較平均數與 95% CI 圖</h3></div>
@@ -4651,6 +4917,7 @@ tukey_df <span class="syntax-operator">|&gt;</span>
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 誤差線 = 95% CI。不同字母（a, b, c）表示組間差異顯著（Tukey HSD, p &lt; .05）。</p>
     </div>
+    <p class="result-check"><strong>資料核對</strong>　原圖的 a、b、c 由 R 程式固定加上。表 5 的 Tukey HSD 校正後 p 值均大於 .05，組間差異應依表 5 判讀。</p>
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖2. 各職業每模組平均花費時間平均數與 95% CI">
@@ -4659,6 +4926,15 @@ tukey_df <span class="syntax-operator">|&gt;</span>
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 798 × 609 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-38">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>單因子變異數分析與 Tukey HSD 事後比較</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>各職業的每模組花費時間均偏離常態（Shapiro–Wilk 檢定均 <i>p</i> &lt; .001）。Levene 檢定未達顯著，<i>F</i>(4, 995) = 1.31，<i>p</i> = .263。五組的平均時間介於 19.69 至 20.52 分鐘（表 1 至表 3）。</p>
+<p>單因子變異數分析（ANOVA）顯示，各職業的平均時間差異未達統計顯著，<i>F</i>(4, 995) = 0.58，<i>p</i> = .679，η² = .002。Tukey HSD 的 10 組兩兩比較也均未達顯著，校正後最小 <i>p</i> 值為 .611（表 4、表 5）。</p></div>
+    
   </article>
     <nav class="chapter-pager no-print" aria-label="章節翻頁">
     <a class="button neutral chapter-link" href="#week-6">← 上一頁</a>
@@ -4670,13 +4946,16 @@ tukey_df <span class="syntax-operator">|&gt;</span>
     <header class="chapter-head notebook">
     <div class="eyebrow"><span class="chapter-chip">CHAPTER VIII</span><span>10 個程式碼區塊・9 張圖表</span></div>
     <h2 tabindex="-1">第8週：無母數檢定</h2>
-    
+    <p>以無母數方法比較參與次數、模擬的前後回饋評分及各職業的每模組平均花費時間。</p>
     
     <details class="section-index no-print">
       <summary>本週分析項目（10 項）</summary>
-      <ul><li><a href="#week-8-setup">前置作業：套件載入與資料整理</a></li><li><a href="#week-8-section-1">圖1. 分布視覺化</a></li><li><a href="#week-8-section-2">表1. 各組描述統計（中位數為主）</a></li><li><a href="#week-8-section-3">執行 Mann-Whitney U 檢定</a></li><li><a href="#week-8-section-4">圖2. 前後測分布</a></li><li><a href="#week-8-section-5">執行 Wilcoxon Signed-Rank 檢定</a></li><li><a href="#week-8-section-6">圖3. 各組分布</a></li><li><a href="#week-8-section-7">表4. 各組描述統計</a></li><li><a href="#week-8-section-8">執行 Kruskal-Wallis 檢定</a></li><li><a href="#week-8-section-9">表6. Dunn’s Test 事後比較</a></li></ul>
+      <ul><li><a href="#week-8-setup">前置作業：套件載入與資料整理</a></li><li><a href="#week-8-section-1">圖1. 分布視覺化</a></li><li><a href="#week-8-section-2">表1. 各組描述統計（中位數為主）</a></li><li><a href="#week-8-section-3">執行 Mann-Whitney U 檢定</a></li><li><a href="#week-8-section-4">圖2. 前後測分布</a></li><li><a href="#week-8-section-5">執行 Wilcoxon Signed-Rank 檢定</a></li><li><a href="#week-8-section-6">圖3. 各組分布</a></li><li><a href="#week-8-section-7">表4. 各組描述統計</a></li><li><a href="#week-8-section-8">執行 Kruskal-Wallis 檢定</a></li><li><a href="#week-8-section-9">表6. Dunn’s Test 事後比較</a></li><li><a href="#apa-41">APA · Mann–Whitney U 檢定</a></li><li><a href="#apa-43">APA · Wilcoxon 符號等級檢定</a></li><li><a href="#apa-47">APA · Kruskal–Wallis 檢定與 Dunn 事後比較</a></li></ul>
     </details>
-    <div class="chapter-tools no-print"><button class="button neutral expand-all" type="button">展開全部程式碼</button></div>
+    <div class="chapter-tools no-print">
+      <a class="button" href="#apa-41">查看 APA 結果</a>
+      <button class="button neutral expand-all" type="button">展開全部程式碼</button>
+    </div>
   
   </header>
     <article class="code-card chalk" id="week-8-setup">
@@ -4761,6 +5040,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 中線 = 中位數；盒子範圍 = IQR。N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖1. 居住地類型與參與課程次數比較">
@@ -4770,6 +5050,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       <figcaption class="image-caption">Word 原始輸出圖檔 · 798 × 609 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-8-section-2">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表1. 各組描述統計（中位數為主）</h3></div>
@@ -4894,6 +5175,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表1. 居住地類型與參與課程次數描述統計">
@@ -4903,6 +5185,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       <figcaption class="image-caption">Word 原始輸出圖檔 · 342 × 196 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-8-section-3">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>執行 Mann-Whitney U 檢定</h3></div>
@@ -5015,6 +5298,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表2. Mann-Whitney U 檢定結果：居住地類型與參與課程次數比較">
@@ -5023,6 +5307,14 @@ data.frame(
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 510 × 127 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-41">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>Mann–Whitney U 檢定</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>鄉村組與半鄉村組的參與課程次數中位數皆為 20 次。兩組的第 25 至第 75 百分位數分別為 15 至 26 次及 14 至 24 次。Mann–Whitney <i>U</i> 檢定未發現組間分布有顯著差異，<i>U</i> = 109,657.5，<i>p</i> = .225，|<i>r</i>| = .038（表 1、表 2）。</p></div>
+    
   </article>
 <article class="code-card chalk" id="week-8-section-4">
     <header class="card-head">
@@ -5088,6 +5380,7 @@ data.frame(
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 回饋評分為次序尺度；介入後評分為隨機模擬資料，僅供示範。N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖2. 介入前後學員回饋評分分布">
@@ -5097,6 +5390,7 @@ data.frame(
       <figcaption class="image-caption">Word 原始輸出圖檔 · 843 × 817 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-8-section-5">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>執行 Wilcoxon Signed-Rank 檢定</h3></div>
@@ -5208,6 +5502,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表3. Wilcoxon Signed-Rank 檢定結果：學員回饋評分前後比較">
@@ -5216,6 +5511,15 @@ data.frame(
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 451 × 137 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-43">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>Wilcoxon 符號等級檢定</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>本例以原始回饋評分為基準，使用固定亂數種子 2025 模擬介入後評分。在 1,000 組配對中，299 人的模擬評分提高，171 人降低，530 人維持原分數。前後中位數均為 3 分。</p>
+<p>Wilcoxon 符號等級檢定顯示，配對差異達統計顯著，<i>V</i> = 70,414.5，<i>p</i> &lt; .001，|<i>r</i>| = .187（圖 2、表 3）。此結果描述模擬資料中的變化，供檢定方法示範使用。</p></div>
+    
   </article>
 <article class="code-card chalk" id="week-8-section-6">
     <header class="card-head">
@@ -5273,6 +5577,7 @@ data.frame(
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 中線 = 中位數；盒子範圍 = IQR。N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖3. 各職業每模組平均花費時間分布">
@@ -5282,6 +5587,7 @@ data.frame(
       <figcaption class="image-caption">Word 原始輸出圖檔 · 820 × 817 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-8-section-7">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表4. 各組描述統計</h3></div>
@@ -5418,6 +5724,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表4. 各職業每模組平均花費時間描述統計">
@@ -5427,6 +5734,7 @@ data.frame(
       <figcaption class="image-caption">Word 原始輸出圖檔 · 408 × 290 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-8-section-8">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>執行 Kruskal-Wallis 檢定</h3></div>
@@ -5532,6 +5840,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表5. Kruskal-Wallis 檢定結果：各職業每模組平均花費時間比較">
@@ -5541,6 +5850,7 @@ data.frame(
       <figcaption class="image-caption">Word 原始輸出圖檔 · 522 × 130 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-8-section-9">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表6. Dunn’s Test 事後比較</h3></div>
@@ -5689,6 +5999,7 @@ dunn_result <span class="syntax-operator">|&gt;</span>
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表6. Dunn">
@@ -5697,6 +6008,15 @@ dunn_result <span class="syntax-operator">|&gt;</span>
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 612 × 472 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-47">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>Kruskal–Wallis 檢定與 Dunn 事後比較</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>不同職業每模組花費時間的中位數介於 19.62 至 20.49 分鐘。Kruskal–Wallis 檢定顯示，五組的分布差異未達統計顯著，<i>H</i>(4) = 2.30，<i>p</i> = .680。依原稿公式估計的 ε² 為 −.002，接近零（表 4、表 5）。</p>
+<p>Dunn 事後比較的 10 組配對經 Bonferroni 校正後，<i>p</i> 值皆為 1.000（表 6）。這項分析與第 7 週比較平均時間的結果一致，均未發現顯著的職業組別差異。</p></div>
+    
   </article>
     <nav class="chapter-pager no-print" aria-label="章節翻頁">
     <a class="button neutral chapter-link" href="#week-7">← 上一頁</a>
@@ -5708,13 +6028,16 @@ dunn_result <span class="syntax-operator">|&gt;</span>
     <header class="chapter-head notebook">
     <div class="eyebrow"><span class="chapter-chip">CHAPTER IX</span><span>7 個程式碼區塊・6 張圖表</span></div>
     <h2 tabindex="-1">第9週：線性回歸</h2>
-    
+    <p>以訓練前分數等變項預測整體數位素養，並比較模型的解釋力、共線性及殘差診斷結果。</p>
     
     <details class="section-index no-print">
       <summary>本週分析項目（7 項）</summary>
-      <ul><li><a href="#week-9-setup">前置作業：套件載入與資料整理</a></li><li><a href="#week-9-section-1">圖1. 散點圖確認線性關係</a></li><li><a href="#week-9-section-2">執行簡單線性回歸/表1. 簡單線性回歸結果</a></li><li><a href="#week-9-section-3">執行多元線性回歸/表2. 多元線性回歸結果</a></li><li><a href="#week-9-section-4">表3. 模型比較</a></li><li><a href="#week-9-section-5">表4. 多元共線性診斷（VIF）</a></li><li><a href="#week-9-section-6">圖2. 模型診斷圖</a></li></ul>
+      <ul><li><a href="#week-9-setup">前置作業：套件載入與資料整理</a></li><li><a href="#week-9-section-1">圖1. 散點圖確認線性關係</a></li><li><a href="#week-9-section-2">執行簡單線性回歸/表1. 簡單線性回歸結果</a></li><li><a href="#week-9-section-3">執行多元線性回歸/表2. 多元線性回歸結果</a></li><li><a href="#week-9-section-4">表3. 模型比較</a></li><li><a href="#week-9-section-5">表4. 多元共線性診斷（VIF）</a></li><li><a href="#week-9-section-6">圖2. 模型診斷圖</a></li><li><a href="#apa-49">APA · 簡單線性回歸</a></li><li><a href="#apa-53">APA · 多元線性回歸與模型診斷</a></li></ul>
     </details>
-    <div class="chapter-tools no-print"><button class="button neutral expand-all" type="button">展開全部程式碼</button></div>
+    <div class="chapter-tools no-print">
+      <a class="button" href="#apa-49">查看 APA 結果</a>
+      <button class="button neutral expand-all" type="button">展開全部程式碼</button>
+    </div>
   
   </header>
     <article class="code-card chalk" id="week-9-setup">
@@ -5793,6 +6116,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 趨勢線為線性回歸的預測結果。陰影為 95% 信賴區間。N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖1. 訓練前基礎電腦分數對整體素養分數的預測關係">
@@ -5802,6 +6126,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       <figcaption class="image-caption">Word 原始輸出圖檔 · 643 × 817 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-9-section-2">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>執行簡單線性回歸/表1. 簡單線性回歸結果</h3></div>
@@ -5920,6 +6245,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表1. 簡單線性回歸：訓練前基礎電腦分數預測整體素養分數">
@@ -5928,6 +6254,15 @@ data.frame(
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 673 × 167 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-49">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>簡單線性回歸</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>以訓練前基礎電腦知識分數預測整體數位素養分數，簡單線性回歸模型達統計顯著，<i>F</i>(1, 998) = 529.21，<i>p</i> &lt; .001，<i>R</i>² = .347。模型可解釋樣本中 34.7% 的整體數位素養分數變異。</p>
+<p>訓練前基礎電腦知識每增加 1 分，模型預測的整體數位素養分數平均增加 0.408 分，<i>B</i> = 0.408，<i>SE</i> = 0.018，95% CI [0.373, 0.443]，β = .589，<i>t</i>(998) = 23.01，<i>p</i> &lt; .001（圖 1、表 1）。</p></div>
+    
   </article>
 <article class="code-card chalk" id="week-9-section-3">
     <header class="card-head">
@@ -6086,6 +6421,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表2. 多元線性回歸：整體素養分數的預測因子">
@@ -6095,6 +6431,7 @@ data.frame(
       <figcaption class="image-caption">Word 原始輸出圖檔 · 565 × 377 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-9-section-4">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表3. 模型比較</h3></div>
@@ -6204,6 +6541,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表3. 回歸模型比較">
@@ -6213,6 +6551,7 @@ data.frame(
       <figcaption class="image-caption">Word 原始輸出圖檔 · 1033 × 170 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-9-section-5">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表4. 多元共線性診斷（VIF）</h3></div>
@@ -6315,6 +6654,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表4. 多元共線性診斷（VIF）">
@@ -6324,6 +6664,7 @@ data.frame(
       <figcaption class="image-caption">Word 原始輸出圖檔 · 436 × 322 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-9-section-6">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>圖2. 模型診斷圖</h3></div>
@@ -6359,6 +6700,7 @@ plot(model2, which = <span class="syntax-number">1</span>:<span class="syntax-nu
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 依原稿的多元線性回歸模型及 plot(model2, which = 1:4) 重建四項診斷圖。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖2. 模型診斷圖">
@@ -6367,6 +6709,16 @@ plot(model2, which = <span class="syntax-number">1</span>:<span class="syntax-nu
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 799 × 817 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-53">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>多元線性回歸與模型診斷</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>納入六項預測變項後，整體模型達統計顯著，<i>F</i>(6, 993) = 492.89，<i>p</i> &lt; .001，<i>R</i>² = .749，調整後 <i>R</i>² = .747。與簡單回歸模型相比，解釋變異的比例增加約 40.2 個百分點（表 2、表 3）。</p>
+<p>控制其他變項後，訓練前基礎電腦知識（β = .578）、網路使用（β = .444）及行動裝置素養（β = .447）均與整體數位素養分數呈顯著正向關聯（三者皆 <i>p</i> &lt; .001）。年齡、完成模組數及測驗表現的係數均未達顯著（<i>p</i> = .318、.490、.842）。</p>
+<p>各變項的變異數膨脹因子（VIF）介於 1.002 至 1.006，顯示共線性程度低（表 4）。圖 2 的四個診斷圖可用來檢視殘差分布、變異程度與單一觀測值對模型的影響。</p></div>
+    
   </article>
     <nav class="chapter-pager no-print" aria-label="章節翻頁">
     <a class="button neutral chapter-link" href="#week-8">← 上一頁</a>
@@ -6378,13 +6730,16 @@ plot(model2, which = <span class="syntax-number">1</span>:<span class="syntax-nu
     <header class="chapter-head notebook">
     <div class="eyebrow"><span class="chapter-chip">CHAPTER X</span><span>7 個程式碼區塊・6 張圖表</span></div>
     <h2 tabindex="-1">第10週：羅吉斯回歸</h2>
-    
+    <p>以二元羅吉斯回歸分析學員是否回報訓練對就業有幫助，並用 ROC 曲線評估模型區分兩種回答的能力。</p>
     
     <details class="section-index no-print">
       <summary>本週分析項目（7 項）</summary>
-      <ul><li><a href="#week-10-setup">前置作業：套件載入與資料整理</a></li><li><a href="#week-10-section-1">圖1. 各組職業傷害比例</a></li><li><a href="#week-10-section-2">表1. 依變項分布</a></li><li><a href="#week-10-section-3">執行羅吉斯回歸/表2. 羅吉斯回歸結果（含 OR 與 95% CI）</a></li><li><a href="#week-10-section-4">表3. 模型適配度指標</a></li><li><a href="#week-10-section-5">圖2. ROC 曲線</a></li><li><a href="#week-10-section-6">表4. ROC 曲線摘要</a></li></ul>
+      <ul><li><a href="#week-10-setup">前置作業：套件載入與資料整理</a></li><li><a href="#week-10-section-1">圖1. 各組職業傷害比例</a></li><li><a href="#week-10-section-2">表1. 依變項分布</a></li><li><a href="#week-10-section-3">執行羅吉斯回歸/表2. 羅吉斯回歸結果（含 OR 與 95% CI）</a></li><li><a href="#week-10-section-4">表3. 模型適配度指標</a></li><li><a href="#week-10-section-5">圖2. ROC 曲線</a></li><li><a href="#week-10-section-6">表4. ROC 曲線摘要</a></li><li><a href="#apa-59">APA · 二元羅吉斯回歸與 ROC 曲線</a></li></ul>
     </details>
-    <div class="chapter-tools no-print"><button class="button neutral expand-all" type="button">展開全部程式碼</button></div>
+    <div class="chapter-tools no-print">
+      <a class="button" href="#apa-59">查看 APA 結果</a>
+      <button class="button neutral expand-all" type="button">展開全部程式碼</button>
+    </div>
   
   </header>
     <article class="code-card chalk" id="week-10-setup">
@@ -6478,6 +6833,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 就業影響定義為 Employment_Impact = Yes。N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖1. 各參與程度就業影響發生率">
@@ -6487,6 +6843,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       <figcaption class="image-caption">Word 原始輸出圖檔 · 652 × 817 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-10-section-2">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表1. 依變項分布</h3></div>
@@ -6572,6 +6929,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
 </table>
 </div></div>
     </div>
+    <p class="result-check"><strong>資料核對</strong>　原表的 Yes 與 No 標籤對調。依原始 CSV，Yes 為 295 人（29.5%），No 為 705 人（70.5%）。以下結果以 Yes = 1、No = 0 計算。</p>
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表1. 參與程度就業影響發生分布">
@@ -6581,6 +6939,7 @@ dat$Engagement_Level   <span class="syntax-operator">&lt;-</span> factor(dat$Eng
       <figcaption class="image-caption">Word 原始輸出圖檔 · 375 × 172 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-10-section-3">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>執行羅吉斯回歸/表2. 羅吉斯回歸結果（含 OR 與 95% CI）</h3></div>
@@ -6723,6 +7082,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表2. 羅吉斯回歸結果：就業影響預測因子">
@@ -6732,6 +7092,7 @@ data.frame(
       <figcaption class="image-caption">Word 原始輸出圖檔 · 545 × 305 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-10-section-4">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表3. 模型適配度指標</h3></div>
@@ -6841,6 +7202,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表3. 羅吉斯回歸模型適配度指標">
@@ -6850,6 +7212,7 @@ data.frame(
       <figcaption class="image-caption">Word 原始輸出圖檔 · 422 × 245 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-10-section-5">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>圖2. ROC 曲線</h3></div>
@@ -6906,6 +7269,7 @@ ggroc(roc_obj, legacy.axes = <span class="syntax-keyword">TRUE</span>, color = <
       <p class="chart-help no-print">移動滑鼠或觸碰圖表查看數值 · 拖曳框選縮放 · 點擊圖例顯示或隱藏系列</p>
       <p class="table-note">註. 虛線 = 隨機猜測基準線（AUC = 0.50）。N = 1000。</p>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：圖2. ROC 曲線：就業影響預測模型">
@@ -6915,6 +7279,7 @@ ggroc(roc_obj, legacy.axes = <span class="syntax-keyword">TRUE</span>, color = <
       <figcaption class="image-caption">Word 原始輸出圖檔 · 741 × 817 px</figcaption>
     </figure>
   </article>
+  
 <article class="code-card chalk" id="week-10-section-6">
     <header class="card-head">
       <div class="card-heading"><span class="label-pill">&gt;_ R</span><h3>表4. ROC 曲線摘要</h3></div>
@@ -7015,6 +7380,7 @@ data.frame(
 </table>
 </div></div>
     </div>
+    
     <figure class="source-figure" hidden>
       <div class="image-frame">
         <button class="figure-button" type="button" aria-label="放大：表4. ROC 曲線分析摘要">
@@ -7023,6 +7389,17 @@ data.frame(
       </div>
       <figcaption class="image-caption">Word 原始輸出圖檔 · 693 × 246 px</figcaption>
     </figure>
+  </article>
+  <article class="notebook narrative" id="apa-59">
+    <header class="card-head">
+      <div class="card-heading"><span class="label-pill">APA 結果報告</span><h3>二元羅吉斯回歸與 ROC 曲線</h3></div>
+      <button class="button copy-narrative no-print" type="button">⧉ 複製內文</button>
+    </header>
+    <div class="apa-prose"><p>以學員回答訓練對就業有幫助（Yes）為事件，原始資料中有 295 人（29.5%）回答 Yes，705 人（70.5%）回答 No。低、中、高參與程度的 Yes 比例分別為 31.2%、27.4% 及 31.7%（圖 1）。</p>
+<p>控制技能應用程度、適應力評分及年齡後，整體數位素養分數每增加 1 分，回答 Yes 的勝算約降低 1.8%，<i>OR</i> = 0.982，95% CI [0.969, 0.995]，<i>p</i> = .007。其餘三項預測變項均未達統計顯著（表 2）。</p>
+<p>四項變數的模型與僅含截距的模型相比，概似比檢定未達顯著，χ²(4) = 8.09，<i>p</i> = .088。模型的 Akaike 資訊準則（AIC）為 1,215.05，Nagelkerke <i>R</i>² = .011。Hosmer–Lemeshow 適配度檢定的 χ²(8) = 14.26，<i>p</i> = .075（表 3）。</p>
+<p>受試者操作特徵（ROC）曲線下面積（AUC）為 .563，95% CI [.524, .602]，接近隨機猜測的 .50，顯示模型區分兩種回答的能力有限（圖 2、表 4）。</p></div>
+    
   </article>
     <nav class="chapter-pager no-print" aria-label="章節翻頁">
     <a class="button neutral chapter-link" href="#week-9">← 上一頁</a>
@@ -7211,6 +7588,19 @@ data.frame(
         return copied;
       }
 
+      async function copyFormatted(html, plainText) {
+        if (navigator.clipboard?.write && typeof ClipboardItem === "function") {
+          try {
+            await navigator.clipboard.write([new ClipboardItem({
+              "text/html": new Blob([html], { type: "text/html" }),
+              "text/plain": new Blob([plainText], { type: "text/plain" })
+            })]);
+            return true;
+          } catch {}
+        }
+        return copyText(plainText);
+      }
+
       function setCodeExpanded(card, expanded) {
         card.classList.toggle("expanded", expanded);
         const toggle = card.querySelector(".expand-code");
@@ -7252,6 +7642,13 @@ data.frame(
           const code = copy.closest(".code-card").querySelector("code");
           notify(await copyText(code.textContent) ? "已複製 R 程式碼" : "無法存取剪貼簿，請選取程式碼後複製");
         }
+        const proseCopy = event.target.closest(".copy-narrative");
+        if (proseCopy) {
+          const prose = proseCopy.closest(".narrative").querySelector(".apa-prose");
+          const text = [...prose.querySelectorAll("p")].map(p => p.textContent).join("\n\n");
+          const copied = await copyFormatted(prose.innerHTML, text);
+          notify(copied ? "已複製內文" : "無法存取剪貼簿，請選取內文後複製");
+        }
         const toggle = event.target.closest(".expand-code");
         if (toggle) {
           const card = toggle.closest(".code-card");
@@ -7283,17 +7680,7 @@ data.frame(
         if (copyResult) {
           const table = copyResult.closest(".result-card").querySelector(".interactive-table table");
           const tsv = [...table.rows].map(row => [...row.cells].map(cell => cell.innerText.trim().replace(/\s+/g, " ")).join("\t")).join("\n");
-          let copied = false;
-          if (navigator.clipboard?.write && typeof ClipboardItem === "function") {
-            try {
-              await navigator.clipboard.write([new ClipboardItem({
-                "text/html": new Blob([table.outerHTML], { type: "text/html" }),
-                "text/plain": new Blob([tsv], { type: "text/plain" })
-              })]);
-              copied = true;
-            } catch {}
-          }
-          if (!copied) copied = await copyText(tsv);
+          const copied = await copyFormatted(table.outerHTML, tsv);
           notify(copied ? "已複製統計表，可貼到 Word 或 Excel" : "無法存取剪貼簿，請選取表格文字後複製");
         }
         const reset = event.target.closest(".reset-chart");
